@@ -44,7 +44,8 @@
 <body>
 <div class="wrap">
   <header>
-    <h1>TwoDogs Poker</h1>
+    <h1><a href="../index.html" style="color:inherit;text-decoration:none">TwoDogs Poker</a></h1>
+    <span class="note"><a href="../lobby.html" style="color:#FAC775">&larr; Lobby</a> &nbsp; <a href="../rules.html" style="color:#FAC775">Rules</a></span>
     <div class="note">No-Limit Texas Hold'em · play money only · no sign-up · no prizes</div>
   </header>
   <div class="bar">
@@ -153,6 +154,10 @@
   $('call').onclick = () => { const L = game.legal(); human(L.canCheck ? 'check' : 'call'); };
   $('raise').onclick = () => human('raise', Number($('amt').value));
   $('amt').oninput = updateRaise;
+  // Table settings from the lobby link, e.g. ?opp=3&lvl=easy
+  const q = new URLSearchParams(location.search);
+  if (/^[1-5]$/.test(q.get('opp') || '')) $('opp').value = q.get('opp');
+  if (['easy', 'normal'].includes(q.get('lvl'))) $('lvl').value = q.get('lvl');
   newGame();
 })();
 </script>
