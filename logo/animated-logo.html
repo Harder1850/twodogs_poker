@@ -21,7 +21,28 @@ svg{width:min(100vw,960px);height:auto}
 @keyframes pile{0%,66%{opacity:1;transform:none}80%,90%{opacity:1;transform:translate(200px,20px)}94%{opacity:0;transform:translate(200px,20px)}95%{opacity:0;transform:none}100%{opacity:1;transform:none}}
 @keyframes smoke{0%{opacity:.7;transform:translate(0,0) scale(.5)}100%{opacity:0;transform:translate(-14px,-50px) scale(1.6)}}
 @keyframes wag{from{transform:rotate(-12deg)}to{transform:rotate(18deg)}}
-@media (prefers-reduced-motion:reduce){.a,.smoke,.tail{animation:none}}
+
+/* livelier characters */
+.breathe{animation:breathe 2.6s infinite ease-in-out;transform-box:fill-box;transform-origin:bottom center}
+.breathe.b2{animation-delay:-1.3s}
+.lose{animation-name:lose;transform-box:fill-box;transform-origin:bottom center}
+.wins{animation-name:wins;transform-box:fill-box;transform-origin:bottom center}
+.deal{animation-name:deal;transform-box:fill-box;transform-origin:bottom center}
+.blink{animation:blink 4.2s infinite;transform-box:fill-box;transform-origin:top center}
+.blink.k2{animation-delay:-1.7s}.blink.k3{animation-delay:-3.1s}
+.glow{animation:glow 1.8s infinite ease-in-out}
+.ear{animation:ear 5s infinite;transform-box:fill-box;transform-origin:bottom center}
+.ear.e2{animation-delay:-2.5s}
+.spark{animation:spark 14s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(3px) scaleY(.985)}}
+@keyframes lose{0%,62%{transform:none}68%,90%{transform:translateY(10px) rotate(-6deg)}96%,100%{transform:none}}
+@keyframes wins{0%,62%{transform:none}65%{transform:translateY(-26px) rotate(4deg)}68%{transform:none}71%{transform:translateY(-18px) rotate(-3deg)}74%,100%{transform:none}}
+@keyframes deal{0%,4%,18%,34%,50%,100%{transform:none}6%,20%,36%,52%{transform:rotate(-5deg) translateY(2px)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(0)}95%{transform:scaleY(1)}}
+@keyframes glow{0%,100%{fill:#ff7a1a;r:5}50%{fill:#ffd24a;r:7}}
+@keyframes ear{0%,84%,100%{transform:none}87%{transform:rotate(-14deg)}90%{transform:rotate(8deg)}93%{transform:none}}
+@keyframes spark{0%,63%{opacity:0;transform:scale(.2)}67%{opacity:1;transform:scale(1.2) rotate(45deg)}75%{opacity:0;transform:scale(.4) rotate(90deg)}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.a,.smoke,.tail,.breathe,.blink,.glow,.ear,.spark{animation:none}}
 </style></head><body>
 <svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="TwoDogs Poker: two outlaw dogs play heads up while a one-eyed cat deals. Ten-two makes tens full of deuces and beats ace-king of hearts.">
 <defs>
@@ -39,26 +60,26 @@ svg{width:min(100vw,960px);height:auto}
 <text x="480" y="90" text-anchor="middle" font-family="Georgia,serif" font-size="16" fill="#cbb88f" letter-spacing="8">★ HEADS UP · NO LIMIT ★</text>
 
 <!-- cat dealer with eyepatch -->
-<g transform="translate(480 175)">
+<g class="a deal"><g class="breathe b2"><g transform="translate(480 175)">
  <path d="M-58 120 q0-62 58-62 q58 0 58 62z" fill="#2b2b2e"/>
  <path d="M-12 62 l12 16 l12-16z" fill="#f2efe6"/><path d="M-14 66 l14 6 l14-6 l-14 8z" fill="#8b1a1a"/>
- <path d="M-40 -20 l-8 -44 l34 22z M40 -20 l8 -44 l-34 22z" fill="#7d7d84"/>
+ <path class="ear" d="M-40 -20 l-8 -44 l34 22z" fill="#7d7d84"/><path class="ear e2" d="M40 -20 l8 -44 l-34 22z" fill="#7d7d84"/>
  <path d="M-36 -26 l-5 -26 l18 14z M36 -26 l5 -26 l-18 14z" fill="#d49a9a"/>
  <ellipse cy="10" rx="50" ry="46" fill="#8e8e96"/>
  <path d="M-50 -6 l100 -22" stroke="#111" stroke-width="5"/>
  <circle cx="20" cy="2" r="14" fill="#111"/>
- <ellipse cx="-20" cy="2" rx="9" ry="10" fill="#e5d35b"/><ellipse cx="-20" cy="2" rx="2.5" ry="8" fill="#111"/>
+ <ellipse cx="-20" cy="2" rx="9" ry="10" fill="#e5d35b"/><ellipse cx="-20" cy="2" rx="2.5" ry="8" fill="#111"/><rect class="blink" x="-30" y="-9" width="20" height="21" rx="9" fill="#8e8e96"/>
  <path d="M-6 22 l6 6 l6-6z" fill="#d48a9a"/><path d="M0 28 q-8 10 -16 4 M0 28 q8 10 16 4" stroke="#333" stroke-width="2" fill="none"/>
  <path d="M-14 26 l-34 -6 M-14 30 l-34 4 M14 26 l34 -6 M14 30 l34 4" stroke="#eee" stroke-width="1.5"/>
 </g>
-
+</g></g>
 <!-- table -->
 <ellipse cx="480" cy="460" rx="470" ry="170" fill="#3a2414"/>
 <ellipse cx="480" cy="455" rx="440" ry="150" fill="#0b5a46" stroke="#137a5f" stroke-width="3"/>
 <text x="480" y="560" text-anchor="middle" font-family="Georgia,serif" font-size="15" fill="#137a5f" letter-spacing="6">TWODOGS SALOON</text>
 
 <!-- left dog: Stetson and cigar -->
-<g transform="translate(150 255)">
+<g class="a lose"><g class="breathe"><g transform="translate(150 255)">
  <g transform="translate(-60 120)"><g class="tail"><path d="M0 0 q-30 -20 -24 -50" stroke="#a0703f" stroke-width="12" fill="none" stroke-linecap="round"/></g></g>
  <path d="M-70 150 q0-80 70-80 q70 0 70 80z" fill="#4a3424"/>
  <path d="M-20 74 l20 30 l20-30z" fill="#e9dcc0"/><path d="M-30 70 q30 40 60 0" stroke="#7a1d1d" stroke-width="10" fill="none"/>
@@ -69,43 +90,43 @@ svg{width:min(100vw,960px);height:auto}
  <ellipse cx="28" cy="12" rx="9" ry="7" fill="#1a1a1a"/>
  <path d="M-26 -18 L-2 -6 M34 -18 L10 -6" stroke="#1a1a1a" stroke-width="7" stroke-linecap="round"/>
  <path d="M-20 -2 q8 4 16 0 M12 -2 q8 4 16 0" stroke="#1a1a1a" stroke-width="4" fill="#e8c23a"/>
- <circle cx="-12" cy="0" r="2.5" fill="#1a1a1a"/><circle cx="20" cy="0" r="2.5" fill="#1a1a1a"/>
+ <circle cx="-12" cy="0" r="2.5" fill="#1a1a1a"/><circle cx="20" cy="0" r="2.5" fill="#1a1a1a"/><rect class="blink k2" x="-22" y="-5" width="18" height="9" fill="#a0703f"/><rect class="blink k2" x="10" y="-5" width="18" height="9" fill="#a0703f"/>
  <path d="M-34 -24 l14 34 M-30 -6 l8 -4 M-27 2 l8 -4" stroke="#5a2a14" stroke-width="3"/>
  <path d="M-6 34 q20 -8 40 0 l-4 6 q-16 -4 -32 0z" fill="#5a1a14"/>
  <path d="M0 34 l3 9 l3 -9z M24 34 l3 9 l3 -9z" fill="#fff"/>
  <g fill="#5a3a1a" opacity=".6"><circle cx="0" cy="18" r="1.5"/><circle cx="6" cy="24" r="1.5"/><circle cx="-4" cy="26" r="1.5"/><circle cx="30" cy="30" r="1.5"/></g>
  <rect x="26" y="30" width="44" height="9" rx="4" fill="#6b3f1d" transform="rotate(-10 26 30)"/>
- <circle cx="70" cy="23" r="5" fill="#ff7a1a"/>
+ <circle class="glow" cx="70" cy="23" r="5" fill="#ff7a1a"/>
  <circle class="smoke" cx="72" cy="14" r="7" fill="#bbb"/><circle class="smoke s2" cx="72" cy="14" r="7" fill="#bbb"/><circle class="smoke s3" cx="72" cy="14" r="7" fill="#bbb"/>
  <ellipse cy="-34" rx="92" ry="16" fill="#7a5a34"/>
  <path d="M-46 -36 q-4 -50 22 -50 q10 10 24 0 q10 10 24 0 q26 0 22 50z" fill="#8f6a3e"/>
  <rect x="-46" y="-48" width="92" height="10" fill="#3b2414"/>
  <path d="M-92 -34 q-6 -16 6 -24 M92 -34 q6 -16 -6 -24" stroke="#7a5a34" stroke-width="8" fill="none"/>
 </g>
-
-<!-- right dog: derby -->
-<g transform="translate(810 255)">
- <g transform="translate(60 120) scale(-1 1)"><g class="tail"><path d="M0 0 q-30 -20 -24 -50" stroke="#d9d2c0" stroke-width="12" fill="none" stroke-linecap="round"/></g></g>
+</g></g>
+<!-- right dog: Rottweiler in a derby -->
+<g class="a wins"><g class="breathe b2"><g transform="translate(810 255)">
+ <g transform="translate(60 120) scale(-1 1)"><g class="tail"><path d="M0 0 q-14 -6 -14 -20" stroke="#1d1a18" stroke-width="14" fill="none" stroke-linecap="round"/></g></g>
  <path d="M-70 150 q0-80 70-80 q70 0 70 80z" fill="#22252b"/>
  <path d="M-20 74 l20 30 l20-30z" fill="#efe9db"/><path d="M-10 84 h20 l-10 12z" fill="#22252b"/>
- <ellipse cx="-42" cy="0" rx="16" ry="32" fill="#2e2a26" transform="rotate(14 -42 0)"/>
- <ellipse cx="42" cy="0" rx="16" ry="32" fill="#2e2a26" transform="rotate(-14 42 0)"/>
- <ellipse rx="44" ry="44" fill="#d9d2c0"/>
- <ellipse cx="-16" cy="-4" rx="16" ry="14" fill="#2e2a26"/>
- <ellipse cx="-14" cy="22" rx="30" ry="20" fill="#f1ece0"/>
+ <ellipse cx="-42" cy="0" rx="16" ry="32" fill="#141210" transform="rotate(14 -42 0)"/>
+ <ellipse cx="42" cy="0" rx="16" ry="32" fill="#141210" transform="rotate(-14 42 0)"/>
+ <ellipse rx="46" ry="44" fill="#1d1a18"/><ellipse cx="-30" cy="18" rx="12" ry="9" fill="#9a5a24"/><ellipse cx="26" cy="18" rx="12" ry="9" fill="#9a5a24"/>
+ <circle cx="-18" cy="-16" r="5" fill="#a8642a"/><circle cx="12" cy="-16" r="5" fill="#a8642a"/>
+ <ellipse cx="-14" cy="24" rx="32" ry="21" fill="#a8642a"/>
  <ellipse cx="-28" cy="12" rx="9" ry="7" fill="#1a1a1a"/>
  <path d="M-26 -2 q8 4 16 0 M4 -2 q8 4 16 0" stroke="#1a1a1a" stroke-width="4" fill="#d43a2a"/>
- <circle cx="-18" cy="0" r="2.5" fill="#111"/><circle cx="12" cy="0" r="2.5" fill="#111"/>
+ <circle cx="-18" cy="0" r="2.5" fill="#111"/><circle cx="12" cy="0" r="2.5" fill="#111"/><rect class="blink k3" x="-28" y="-5" width="18" height="9" fill="#1d1a18"/><rect class="blink k3" x="2" y="-5" width="18" height="9" fill="#1d1a18"/>
  <path d="M-34 -18 L-8 -6 M26 -18 L2 -6" stroke="#111" stroke-width="7" stroke-linecap="round"/>
- <path d="M18 -26 l-6 20 M10 -10 l10 -2" stroke="#7a1d1d" stroke-width="3"/>
- <path d="M-46 26 q12 -10 18 0 q6 -10 18 0" stroke="#1a1a1a" stroke-width="4" fill="none"/>
+ <path d="M18 -26 l-6 20 M10 -10 l10 -2" stroke="#b33a2a" stroke-width="3"/>
+ <path d="M-46 26 q12 -10 18 0 q6 -10 18 0" stroke="#2a1608" stroke-width="4" fill="none"/>
  <path d="M-40 34 q16 -8 32 0 l-4 7 q-12 -4 -24 0z" fill="#5a1a14"/>
  <path d="M-34 34 l3 9 l3 -9z" fill="#fff"/><path d="M-18 34 l3 9 l3 -9z" fill="#e0a92e"/>
  <ellipse cy="-32" rx="58" ry="11" fill="#111"/>
  <path d="M-40 -34 q0 -56 40 -56 q40 0 40 56z" fill="#1c1c1c"/>
  <rect x="-40" y="-44" width="80" height="9" fill="#6b1d1d"/>
 </g>
-
+</g></g>
 <!-- guns on the table -->
 <g transform="translate(230 420) rotate(8)"><use href="#gun"/></g>
 <g transform="translate(730 430) rotate(172)"><use href="#gun"/></g>
@@ -136,6 +157,7 @@ svg{width:min(100vw,960px);height:auto}
  <g transform="translate(208 0)"><g class="a river card"><use href="#cardbg"/><text x="3" y="28" class="blk">10</text><text x="20" y="54" class="blk">♠</text></g></g>
 </g>
 
+<path class="spark" d="M560 230 l4 -12 l4 12 l12 4 l-12 4 l-4 12 l-4 -12 l-12 -4z" fill="#ffe08a" style="animation-delay:0s"/><path class="spark" d="M400 250 l4 -12 l4 12 l12 4 l-12 4 l-4 12 l-4 -12 l-12 -4z" fill="#ffe08a" style="animation-delay:0.3s"/><path class="spark" d="M640 330 l4 -12 l4 12 l12 4 l-12 4 l-4 12 l-4 -12 l-12 -4z" fill="#ffe08a" style="animation-delay:0.6s"/><path class="spark" d="M330 320 l4 -12 l4 12 l12 4 l-12 4 l-4 12 l-4 -12 l-12 -4z" fill="#ffe08a" style="animation-delay:0.15s"/>
 <!-- the winner -->
 <g class="a win">
  <rect x="330" y="240" width="300" height="76" rx="10" fill="#1c1410" stroke="#e0a92e" stroke-width="3"/>

@@ -69,7 +69,11 @@
     canAct(i) { const p = this.players[i]; return p.dealt && !p.folded && !p.allIn; }
     nextFrom(i, pred) { const n = this.players.length; for (let k = 1; k <= n; k++) { const j = (i + k) % n; if (pred(j)) return j; } return -1; }
     pot() { return this.players.reduce((s, p) => s + (p.total || 0), 0); }
-    say(t) { this.log.push(t); }
+    say(t) {
+      // Use "you" grammar for the human player: "You call", not "You calls".
+      if (t.startsWith('You ')) t = t.replace(/^You (folds|checks|calls|bets|raises to|raises|wins|shows)/, (m, v) => 'You ' + ({ folds: 'fold', checks: 'check', calls: 'call', bets: 'bet', 'raises to': 'raise to', raises: 'raise', wins: 'win', shows: 'show' })[v]).replace(' and is all-in', ' and are all-in');
+      this.log.push(t);
+    }
     put(i, amount) { const p = this.players[i]; const a = Math.min(amount, p.stack); p.stack -= a; p.bet += a; p.total += a; if (p.stack === 0) p.allIn = true; return a; }
 
     startHand() {
