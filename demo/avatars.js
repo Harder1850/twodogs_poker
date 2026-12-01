@@ -1,5 +1,6 @@
 // TwoDogs Poker — Outlaw Avatar Engine
 // Generates unique characters with traits, names, stories, and rarity.
+// Design principles baked in: silhouette, shape language, limited palette, value contrast.
 // Structured so the same data can drive 2D portraits today and 3D models / animations later.
 
 (function (root) {
@@ -8,11 +9,51 @@
   const THEMES = {
     wildWest: {
       species: [
-        { value: 'brown outlaw dog', weight: 35, story: 'a trail-worn hound', model: 'dog_brown' },
-        { value: 'black Rottweiler', weight: 25, story: 'a no-nonsense enforcer', model: 'rottweiler' },
-        { value: 'coyote', weight: 20, story: 'a sly desert runner', model: 'coyote' },
-        { value: 'one-eyed cat', weight: 12, story: 'a sharp-eyed dealer', model: 'cat_gray' },
-        { value: 'gray wolf', weight: 8, story: 'a lone mountain hunter', model: 'wolf_gray' }
+        {
+          value: 'brown outlaw dog',
+          weight: 35,
+          story: 'a trail-worn hound',
+          model: 'dog_brown',
+          shape: 'broad square muzzle and shoulders',
+          palette: 'warm browns dominant, tan hat, gold accent',
+          silhouette: 'wide Stetson or hat, blocky head, cigar sticking out'
+        },
+        {
+          value: 'black Rottweiler',
+          weight: 25,
+          story: 'a no-nonsense enforcer',
+          model: 'rottweiler',
+          shape: 'heavy square head and neck',
+          palette: 'black dominant, red band accent, gold tooth',
+          silhouette: 'blocky head, derby or wide hat, thick neck'
+        },
+        {
+          value: 'coyote',
+          weight: 20,
+          story: 'a sly desert runner',
+          model: 'coyote',
+          shape: 'long triangular muzzle, lean silhouette',
+          palette: 'tan and gray dominant, muted accents',
+          silhouette: 'pointed ears, long snout, wide-brim hat'
+        },
+        {
+          value: 'one-eyed cat',
+          weight: 12,
+          story: 'a sharp-eyed dealer',
+          model: 'cat_gray',
+          shape: 'rounder head, sharp eyes',
+          palette: 'gray dominant, gold eyepatch accent',
+          silhouette: 'pointed ears, bandana or small hat, one eye covered'
+        },
+        {
+          value: 'gray wolf',
+          weight: 8,
+          story: 'a lone mountain hunter',
+          model: 'wolf_gray',
+          shape: 'angular head, strong triangular ears',
+          palette: 'cool grays dominant, dark hat',
+          silhouette: 'tall ears, long muzzle, wide hat'
+        }
       ],
       hat: [
         { value: 'tan Stetson', weight: 30, slot: 'head' },
@@ -105,6 +146,12 @@
     };
   }
 
+  function buildPrompt(traits) {
+    const s = traits.species;
+    const mark = traits.mark.value !== 'none' ? traits.mark.value + ', ' : '';
+    return `Anthropomorphic ${s.value} poker avatar, ${s.shape}, ${traits.hat.value}, ${traits.accessory.value}, ${mark}${traits.expression.value}, strong readable silhouette (${s.silhouette}), limited palette (${s.palette}), high value contrast on face and hat, dark saloon background, warm lantern lighting, stylized detailed illustration, circular portrait, high quality character art`;
+  }
+
   function generateAvatar(theme = 'wildWest', rand = Math.random) {
     const t = THEMES[theme];
     if (!t) throw new Error('Unknown theme: ' + theme);
@@ -124,8 +171,7 @@
     const name = generateName(traits, rand);
     const story = buildStory(traits, rarity);
     const modelHints = build3DHints(traits);
-
-    const prompt = `Anthropomorphic ${traits.species.value} poker avatar, ${traits.hat.value}, ${traits.accessory.value}, ${traits.mark.value !== 'none' ? traits.mark.value + ', ' : ''}${traits.expression.value}, dark saloon background, stylized detailed illustration, circular portrait, high quality character art`;
+    const prompt = buildPrompt(traits);
 
     return {
       id,
@@ -135,13 +181,13 @@
       rarity,
       prompt,
       theme,
-      modelHints,   // ready for future 3D / animation system
+      modelHints,
       created: new Date().toISOString()
     };
   }
 
   function getOrCreateAvatar(theme = 'wildWest') {
-    const key = 'twodogs-avatar-v2';
+    const key = 'twodogs-avatar-v3';
     try {
       const saved = localStorage.getItem(key);
       if (saved) return JSON.parse(saved);
