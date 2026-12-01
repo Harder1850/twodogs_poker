@@ -10,9 +10,9 @@ Open `demo/index.html` through a local web server, for example:
     cd demo
     python -m http.server 8765
 
-Then go to http://127.0.0.1:8765/. Choose 1–5 opponents and Easy or Normal, then press Deal.
+Then go to http://127.0.0.1:8765/. Choose a table size (2–6 or 10 seats), set the difficulty, then press **Deal first hand**. The house dealer deals and the D chip moves clockwise to the next active seat when you choose **Shuffle & deal**. The 10-seat table is you and nine computer opponents.
 
 ## Test the engine
     node demo/engine.test.js
 
-The tests check hand ranking, side pots, folding, heads-up blinds, and that no chips are lost over 1,000 computer-only hands.
+The tests check hand ranking, side pots, folding, heads-up blinds, clockwise dealing with ten seats, and chip conservation over 1,000 computer-only hands.

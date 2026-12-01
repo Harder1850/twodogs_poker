@@ -90,7 +90,10 @@
       this.put(this.bbPos, this.bb); this.say(`${this.players[this.bbPos].name} posts the big blind (${this.bb}).`);
       this.currentBet = Math.max(this.players[this.sbPos].bet, this.players[this.bbPos].bet);
       this.minRaise = this.bb;
-      for (let r = 0; r < 2; r++) for (const i of seated) this.players[i].cards.push(this.deck.pop());
+      this.dealOrder = seated.filter((i) => i > this.button).concat(seated.filter((i) => i <= this.button));
+      for (let r = 0; r < 2; r++) {
+        for (const i of this.dealOrder) this.players[i].cards.push(this.deck.pop());
+      }
       this.phase = 'preflop';
       this.needs = new Set(seated.filter((i) => this.canAct(i)));
       this.toAct = this.nextFrom(this.bbPos, (j) => this.needs.has(j));

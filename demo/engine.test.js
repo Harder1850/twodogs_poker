@@ -50,14 +50,41 @@ assert.strictEqual(P.evaluate(hand('Ac Kd Qh Js 9c 3d 2h')), P.evaluate(hand('Ac
   assert.strictEqual(g.toAct, g.button);
 }
 
-// 5. Illegal moves are refused.
+// 5. A ten-seat table deals clockwise from the button and skips busted seats.
+{
+  const players = Array.from({ length: 10 }, (_, i) => ({ name: `Seat ${i + 1}`, stack: 10000 }));
+  const g = new P.Game(players, { rand: () => 0.5 });
+  const deck = P.shuffle(() => 0.5);
+  g.startHand();
+  assert.strictEqual(g.button, 0);
+  assert.strictEqual(g.sbPos, 1);
+  assert.strictEqual(g.bbPos, 2);
+  const clockwise = [1, 2, 3, 4, 5, 6, 7, 8, 9, 0];
+  for (let round = 0; round < 2; round++) {
+    for (const seat of clockwise) assert.strictEqual(g.players[seat].cards[round], deck.pop());
+  }
+  assert.strictEqual(new Set(g.players.flatMap((p) => p.cards)).size, 20);
+  while (g.phase !== 'done') g.act(g.legal().canCheck ? 'check' : 'call');
+  assert.strictEqual(g.board.length, 5);
+  assert(g.players.every((p) => p.shown));
+  assert.strictEqual(new Set(g.players.flatMap((p) => p.cards).concat(g.board)).size, 25);
+  const total = g.players.reduce((sum, p) => sum + p.stack, 0);
+  assert.strictEqual(total, 100000);
+  g.players[1].stack = 0;
+  g.startHand();
+  assert.strictEqual(g.button, 2);
+  assert.strictEqual(g.players[1].cards.length, 0);
+  assert.strictEqual(g.players.filter((p) => p.dealt).length, 9);
+}
+
+// 6. Illegal moves are refused.
 {
   const g = new P.Game([{ name: 'A', stack: 1000 }, { name: 'B', stack: 1000 }, { name: 'C', stack: 1000 }]);
   g.startHand();
   assert.throws(() => g.act('check'), /bet to call/);
 }
 
-// 6. A thousand hands between computer players: no errors, chips always kept, play goes on.
+// 7. A thousand hands between computer players: no errors, chips always kept, play goes on.
 {
   let s = 12345;
   const rand = () => ((s = (s * 1103515245 + 12345) % 2147483648) / 2147483648);
