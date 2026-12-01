@@ -107,6 +107,7 @@
   const rand = () => { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] / 4294967296; };
   const $ = (id) => document.getElementById(id);
   let game, busy = false;
+  let seatAvatars = [];
   let myAvatar = Outlaws.getOrCreateAvatar();
 
   function newGame() {
@@ -117,6 +118,7 @@
       bots.push({ name: av.name.split(' ')[0], stack: 10000, bot: true, level, avatar: av });
     }
     const players = [{ name: myAvatar.name.split(' ')[0] || 'You', stack: 10000, avatar: myAvatar }].concat(bots);
+    seatAvatars = players.map((player) => player.avatar);
     game = new P.Game(players, { sb: 50, bb: 100, rand });
     $('log').textContent = 'New game. Everyone starts with 10,000 play chips. Press Deal.';
     render();
@@ -142,8 +144,9 @@
       d.style.left = x + '%'; d.style.top = y + '%';
       let cards = '';
       if (p.cards && p.cards.length && !p.folded) cards = (i === 0 || p.shown) ? p.cards.map((c) => cardHtml(c, i !== 0)).join('') : back(true) + back(true);
-      const portrait = p.avatar ? Portraits.pickPortrait(p.avatar) : '';
-      d.innerHTML = `<div class="cards">${cards}</div><div class="av" style="${portrait ? 'background-image:url(' + portrait + ')' : ''}" title="${p.avatar ? p.avatar.story : ''}"></div><div class="nm">${p.name}${game.button === i && game.phase !== 'idle' ? '<span class="dbtn">D</span>' : ''}</div><div class="st">${p.stack.toLocaleString()}</div><div class="bet">${p.bet ? p.bet.toLocaleString() : ''}</div>`;
+      const avatar = seatAvatars[i];
+      const portrait = avatar ? Portraits.pickPortrait(avatar) : '';
+      d.innerHTML = `<div class="cards">${cards}</div><div class="av" style="${portrait ? 'background-image:url(' + portrait + ')' : ''}" title="${avatar ? avatar.story : ''}"></div><div class="nm">${p.name}${game.button === i && game.phase !== 'idle' ? '<span class="dbtn">D</span>' : ''}</div><div class="st">${p.stack.toLocaleString()}</div><div class="bet">${p.bet ? p.bet.toLocaleString() : ''}</div>`;
       t.appendChild(d);
     });
     const shown = game.board.length;
