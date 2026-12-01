@@ -1,15 +1,13 @@
 // Portrait picker — maps avatar traits to images.
-// Add more data URLs or file paths here as the set grows.
-// Current set covers core species + a few signature combos.
+// Place the high-quality portraits in demo/portraits/ using the names below.
+// The same trait data is structured for future 3D models.
 
 const PORTRAITS = {
-  // Core species defaults
   stetson: 'portraits/stetson.jpg',
   derby: 'portraits/derby.jpg',
   coyote: 'portraits/coyote.jpg',
   cat: 'portraits/cat.jpg',
   legendary: 'portraits/legendary.jpg',
-  // Expanded set
   wolf: 'portraits/wolf.jpg',
   bowler: 'portraits/bowler.jpg',
   rottweilerStetson: 'portraits/rottweiler-stetson.jpg',
@@ -25,11 +23,9 @@ function pickPortrait(avatar) {
   const hat = (t.hat && t.hat.value || '').toLowerCase();
   const accessory = (t.accessory && t.accessory.value || '').toLowerCase();
 
-  // Legendary / rare signature first
-  if (avatar.rarity === 'Legendary') return PORTRAITS.legendary;
-  if (accessory.includes('eyepatch') || hat.includes('flaming')) return PORTRAITS.rareEyepatch;
+  if (avatar.rarity === 'Legendary' || hat.includes('flaming')) return PORTRAITS.legendary;
+  if (accessory.includes('eyepatch')) return PORTRAITS.rareEyepatch;
 
-  // Species + notable combos
   if (species.includes('wolf')) return PORTRAITS.wolf;
   if (species.includes('rottweiler')) {
     return hat.includes('stetson') ? PORTRAITS.rottweilerStetson : PORTRAITS.derby;
@@ -40,7 +36,6 @@ function pickPortrait(avatar) {
   if (species.includes('cat')) {
     return hat.includes('bandana') ? PORTRAITS.catBandana : PORTRAITS.cat;
   }
-  // Default brown outlaw variants
   if (hat.includes('bowler')) return PORTRAITS.bowler;
   return PORTRAITS.stetson;
 }
