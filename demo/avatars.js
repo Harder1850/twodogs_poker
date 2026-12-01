@@ -1,7 +1,6 @@
 // TwoDogs Poker — Outlaw Avatar Engine
 // Generates unique characters with traits, names, stories, and rarity.
-// Designed so themes can be swapped later (wildWest → space, etc.)
-// and so the same data can drive 2D, 2.5D, or future 3D models.
+// Structured so the same data can drive 2D portraits today and 3D models / animations later.
 
 (function (root) {
   'use strict';
@@ -9,35 +8,35 @@
   const THEMES = {
     wildWest: {
       species: [
-        { value: 'brown outlaw dog', weight: 35, story: 'a trail-worn hound' },
-        { value: 'black Rottweiler', weight: 25, story: 'a no-nonsense enforcer' },
-        { value: 'coyote', weight: 20, story: 'a sly desert runner' },
-        { value: 'one-eyed cat', weight: 12, story: 'a sharp-eyed dealer' },
-        { value: 'gray wolf', weight: 8, story: 'a lone mountain hunter' }
+        { value: 'brown outlaw dog', weight: 35, story: 'a trail-worn hound', model: 'dog_brown' },
+        { value: 'black Rottweiler', weight: 25, story: 'a no-nonsense enforcer', model: 'rottweiler' },
+        { value: 'coyote', weight: 20, story: 'a sly desert runner', model: 'coyote' },
+        { value: 'one-eyed cat', weight: 12, story: 'a sharp-eyed dealer', model: 'cat_gray' },
+        { value: 'gray wolf', weight: 8, story: 'a lone mountain hunter', model: 'wolf_gray' }
       ],
       hat: [
-        { value: 'tan Stetson', weight: 30 },
-        { value: 'black derby with red band', weight: 22 },
-        { value: 'wide-brimmed hat with bullet holes', weight: 18 },
-        { value: 'bowler with feather', weight: 15 },
-        { value: 'bandana tied as a hat', weight: 10 },
-        { value: 'flaming Stetson', weight: 5, rare: true }
+        { value: 'tan Stetson', weight: 30, slot: 'head' },
+        { value: 'black derby with red band', weight: 22, slot: 'head' },
+        { value: 'wide-brimmed hat with bullet holes', weight: 18, slot: 'head' },
+        { value: 'bowler with feather', weight: 15, slot: 'head' },
+        { value: 'bandana tied as a hat', weight: 10, slot: 'head' },
+        { value: 'flaming Stetson', weight: 5, rare: true, slot: 'head', effect: 'fire' }
       ],
       accessory: [
-        { value: 'glowing cigar', weight: 28 },
-        { value: 'toothpick', weight: 22 },
-        { value: 'gold tooth', weight: 18 },
-        { value: 'red bandana', weight: 15 },
-        { value: 'gold earring', weight: 10 },
-        { value: 'ornate gold eyepatch', weight: 5, rare: true },
-        { value: 'glowing cigar and gold chains', weight: 2, rare: true }
+        { value: 'glowing cigar', weight: 28, slot: 'mouth', effect: 'smoke' },
+        { value: 'toothpick', weight: 22, slot: 'mouth' },
+        { value: 'gold tooth', weight: 18, slot: 'mouth' },
+        { value: 'red bandana', weight: 15, slot: 'neck' },
+        { value: 'gold earring', weight: 10, slot: 'ear' },
+        { value: 'ornate gold eyepatch', weight: 5, rare: true, slot: 'face' },
+        { value: 'glowing cigar and gold chains', weight: 2, rare: true, slot: 'mouth+neck', effect: 'smoke' }
       ],
       mark: [
         { value: 'none', weight: 40 },
         { value: 'small scar', weight: 30 },
         { value: 'scar over one eye', weight: 20 },
         { value: 'dual scars', weight: 8 },
-        { value: 'glowing eye', weight: 2, rare: true }
+        { value: 'glowing eye', weight: 2, rare: true, effect: 'glow' }
       ],
       expression: [
         { value: 'determined', weight: 30 },
@@ -49,7 +48,7 @@
     }
   };
 
-  const FIRST = ['Dusty', 'Hank', 'Wyatt', 'Cal', 'Reno', 'Jesse', 'Boone', 'Tucker', 'Cole', 'Rex', 'Sly', 'One-Eye', 'Goldtooth', 'Scar', 'Nico'];
+  const FIRST = ['Dusty', 'Hank', 'Wyatt', 'Cal', 'Reno', 'Jesse', 'Boone', 'Tucker', 'Cole', 'Rex', 'Sly', 'Nico', 'Boone', 'Shade', 'Voss'];
   const LAST = ['McGraw', 'Callahan', 'Rivers', 'Black', 'Holt', 'Cade', 'Voss', 'Kane', 'Mercer', 'Dawson', 'Flint', 'Crowe'];
   const NICK = ['Goldtooth', 'One-Eye', 'Scar', 'The Cigar', 'Bullet', 'Lucky', 'Dust', 'Fast', 'Silent', 'Red'];
 
@@ -67,9 +66,9 @@
     const first = FIRST[Math.floor(rand() * FIRST.length)];
     const last = LAST[Math.floor(rand() * LAST.length)];
     let nick = '';
-    if (traits.accessory && traits.accessory.value.includes('gold tooth')) nick = 'Goldtooth';
-    else if (traits.mark && traits.mark.value.includes('eye')) nick = 'One-Eye';
-    else if (traits.accessory && traits.accessory.value.includes('cigar')) nick = 'Cigar';
+    if (traits.accessory && /gold tooth/i.test(traits.accessory.value)) nick = 'Goldtooth';
+    else if (traits.mark && /eye/i.test(traits.mark.value)) nick = 'One-Eye';
+    else if (traits.accessory && /cigar/i.test(traits.accessory.value)) nick = 'Cigar';
     else if (rand() < 0.35) nick = NICK[Math.floor(rand() * NICK.length)];
     return nick ? `${first} "${nick}" ${last}` : `${first} ${last}`;
   }
@@ -84,6 +83,26 @@
     else if (rarity === 'Rare') story += ' The table goes quiet when this outlaw takes a seat.';
     else story += ' Just another gun looking for a pot.';
     return story;
+  }
+
+  function build3DHints(traits) {
+    return {
+      baseModel: traits.species.model || 'generic',
+      slots: {
+        head: traits.hat.value,
+        mouth: /cigar|toothpick|gold tooth/i.test(traits.accessory.value) ? traits.accessory.value : null,
+        neck: /bandana|chains/i.test(traits.accessory.value) ? traits.accessory.value : null,
+        face: /eyepatch|scar|eye/i.test(traits.accessory.value + ' ' + traits.mark.value) ? traits.mark.value || traits.accessory.value : null
+      },
+      effects: [
+        traits.hat.effect,
+        traits.accessory.effect,
+        traits.mark.effect
+      ].filter(Boolean),
+      idle: 'breathing',
+      win: 'tip_hat',
+      lose: 'slump'
+    };
   }
 
   function generateAvatar(theme = 'wildWest', rand = Math.random) {
@@ -104,6 +123,7 @@
     const id = (typeof crypto !== 'undefined' && crypto.randomUUID) ? crypto.randomUUID() : 'av-' + Date.now() + '-' + Math.floor(rand() * 1e6);
     const name = generateName(traits, rand);
     const story = buildStory(traits, rarity);
+    const modelHints = build3DHints(traits);
 
     const prompt = `Anthropomorphic ${traits.species.value} poker avatar, ${traits.hat.value}, ${traits.accessory.value}, ${traits.mark.value !== 'none' ? traits.mark.value + ', ' : ''}${traits.expression.value}, dark saloon background, stylized detailed illustration, circular portrait, high quality character art`;
 
@@ -115,12 +135,13 @@
       rarity,
       prompt,
       theme,
+      modelHints,   // ready for future 3D / animation system
       created: new Date().toISOString()
     };
   }
 
   function getOrCreateAvatar(theme = 'wildWest') {
-    const key = 'twodogs-avatar';
+    const key = 'twodogs-avatar-v2';
     try {
       const saved = localStorage.getItem(key);
       if (saved) return JSON.parse(saved);
