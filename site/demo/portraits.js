@@ -2,11 +2,11 @@
 // Use the closest available portrait for generated trait combinations.
 
 const PORTRAITS = {
-  stetson: 'portraits/stetson.jpg',
-  derby: 'portraits/derby.jpg',
-  coyote: 'portraits/coyote.jpg',
-  cat: 'portraits/cat.jpg',
-  legendary: 'portraits/legendary.jpg'
+  stetson: 'portraits/stetson-cutout.png',
+  derby: 'portraits/derby-cutout.png',
+  coyote: 'portraits/coyote-cutout.png',
+  cat: 'portraits/cat-cutout.png',
+  legendary: 'portraits/legendary-cutout.png'
 };
 
 function pickPortrait(avatar) {

@@ -1,6 +1,6 @@
 # Outlaw Portraits
 
-Core set expected by the avatar picker:
+Original framed artwork:
 
 - `stetson.jpg` — brown dog in the tan Stetson
 - `derby.jpg` — black Rottweiler in the derby
@@ -8,6 +8,6 @@ Core set expected by the avatar picker:
 - `cat.jpg` — one-eyed cat dealer
 - `legendary.jpg` — outlaw in the flaming Stetson
 
-These are the refined color portraits generated for the engine.
+The avatar picker uses the matching transparent `-cutout.png` files. Keep them in both demo folders so the standalone and hosted demos show the same artwork.
 
-The picker uses these five images for all generated characters. Hat and accessory variants share their species portrait, wolves use the coyote portrait, and Legendary or flaming-hat characters use the flaming Stetson portrait.
+Hat and accessory variants share their species portrait, wolves use the coyote portrait, and Legendary or flaming-hat characters use the flaming Stetson portrait.
