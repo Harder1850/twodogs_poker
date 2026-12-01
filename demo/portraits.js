@@ -1,12 +1,49 @@
-// Auto-generated portrait data URLs
-const PORTRAITS = {"stetson": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/2wBDAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/wAARCAEAAPADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD3+iiigD//2Q=="};
+// Portrait picker — maps avatar traits to images.
+// Add more data URLs or file paths here as the set grows.
+// Current set covers core species + a few signature combos.
+
+const PORTRAITS = {
+  // Core species defaults
+  stetson: 'portraits/stetson.jpg',
+  derby: 'portraits/derby.jpg',
+  coyote: 'portraits/coyote.jpg',
+  cat: 'portraits/cat.jpg',
+  legendary: 'portraits/legendary.jpg',
+  // Expanded set
+  wolf: 'portraits/wolf.jpg',
+  bowler: 'portraits/bowler.jpg',
+  rottweilerStetson: 'portraits/rottweiler-stetson.jpg',
+  coyoteDerby: 'portraits/coyote-derby.jpg',
+  catBandana: 'portraits/cat-bandana.jpg',
+  rareEyepatch: 'portraits/rare-eyepatch.jpg'
+};
+
 function pickPortrait(avatar) {
-  const s = (avatar.traits && avatar.traits.species && avatar.traits.species.value || '').toLowerCase();
+  if (!avatar || !avatar.traits) return PORTRAITS.stetson;
+  const t = avatar.traits;
+  const species = (t.species && t.species.value || '').toLowerCase();
+  const hat = (t.hat && t.hat.value || '').toLowerCase();
+  const accessory = (t.accessory && t.accessory.value || '').toLowerCase();
+
+  // Legendary / rare signature first
   if (avatar.rarity === 'Legendary') return PORTRAITS.legendary;
-  if (s.includes('rottweiler')) return PORTRAITS.derby;
-  if (s.includes('coyote')) return PORTRAITS.coyote;
-  if (s.includes('cat')) return PORTRAITS.cat;
+  if (accessory.includes('eyepatch') || hat.includes('flaming')) return PORTRAITS.rareEyepatch;
+
+  // Species + notable combos
+  if (species.includes('wolf')) return PORTRAITS.wolf;
+  if (species.includes('rottweiler')) {
+    return hat.includes('stetson') ? PORTRAITS.rottweilerStetson : PORTRAITS.derby;
+  }
+  if (species.includes('coyote')) {
+    return hat.includes('derby') ? PORTRAITS.coyoteDerby : PORTRAITS.coyote;
+  }
+  if (species.includes('cat')) {
+    return hat.includes('bandana') ? PORTRAITS.catBandana : PORTRAITS.cat;
+  }
+  // Default brown outlaw variants
+  if (hat.includes('bowler')) return PORTRAITS.bowler;
   return PORTRAITS.stetson;
 }
+
 if (typeof module !== 'undefined' && module.exports) module.exports = { PORTRAITS, pickPortrait };
 else window.Portraits = { PORTRAITS, pickPortrait };
