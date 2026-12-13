@@ -1,0 +1,23 @@
+{
+  "name": "twodogs-player-accounts",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "test": "node --test account.test.mjs",
+    "build": "node build.mjs",
+    "dev": "wrangler dev --ip localhost --port 8979",
+    "db:local": "wrangler d1 execute twodogs-players --local --file schema.sql"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@simplewebauthn/browser": "13.3.0",
+    "@simplewebauthn/server": "13.3.3"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "wrangler": "4.173.1"
+  }
+}
