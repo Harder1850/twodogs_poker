@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Player Account | TwoDogs Poker</title>
+<link rel="stylesheet" href="/style.css">
+<script defer src="/account.js"></script>
+</head>
+<body><main>
+<p class="brand">TwoDogs Poker</p><h1>Player account</h1>
+<section id="guest" hidden>
+<p>Create a TwoDogs account or sign in with a passkey. No password, no email required.</p>
+<p class="note">Use a passkey that syncs if you want to sign in on another device. If you lose your only passkey, this first version can’t recover your account.</p>
+<form id="create">
+<label for="name">Display name</label>
+<input id="name" maxlength="24" required autocomplete="nickname">
+<button type="submit">Create my account</button>
+</form>
+<button class="secondary" type="button" id="login">Sign in with a passkey</button>
+</section>
+<section id="profile" hidden><h2 id="hello"></h2><p>You are signed in on this browser.</p><button type="button" id="logout">Sign out</button> <button class="secondary" type="button" id="delete">Delete account</button></section>
+<p id="status" role="status" aria-live="polite">Checking for a signed-in account…</p>
+<p class="note">TwoDogs stores your display name, the public part of your passkey, and sign-in records to run your account. We don’t receive your device PIN or biometrics, and account creation doesn’t sign you up for email.</p><a href="https://www.twodogspoker.com/">Back to TwoDogs Poker</a>
+</main></body></html>
